@@ -24,6 +24,7 @@
         }
         .carousel-caption { z-index: 2; }
         
+        /* Стили для стрелок */
         .carousel-control-prev, .carousel-control-next { width: 60px; opacity: 1; z-index: 5; }
         .carousel-control-prev-icon, .carousel-control-next-icon {
             background-color: white; border-radius: 50%; width: 45px; height: 45px;
@@ -44,6 +45,24 @@
         .form-control { background-color: #E0F7FA; border: none; border-radius: 10px; padding: 12px; }
         .form-control:focus { background-color: #B2EBF2; box-shadow: none; }
         html { scroll-behavior: smooth; }
+
+        /* --- НОВЫЕ СТИЛИ ДЛЯ МОБИЛЬНОЙ КАРУСЕЛИ --- */
+        @media (max-width: 767px) {
+            /* На телефонах делаем текст чуть меньше и добавляем темную плашку */
+            .carousel-caption {
+                position: absolute !important;
+                top: 50% !important;
+                left: 50% !important;
+                transform: translate(-50%, -50%) !important;
+                width: 90% !important;
+                text-align: center !important;
+                background: rgba(0, 0, 0, 0.6) !important; /* Темная плашка */
+                border-radius: 15px;
+                padding: 20px;
+            }
+            .carousel-caption h1 { font-size: 1.8rem !important; }
+            .carousel-caption p { font-size: 1rem !important; }
+        }
     </style>
 </head>
 <body>
