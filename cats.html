@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кошкин дом | Взять котика</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #FFFFFF; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+        .bg-orange { background-color: #FFA500 !important; } 
+        .bg-peach { background-color: #FFF3E0 !important; }
+        .bg-footer { background-color: #FFB03A !important; }
+        .text-orange { color: #FFA500 !important; }
+        .text-dark-custom { color: #333333 !important; }
+        .btn-orange { background-color: #FFA500; color: white; border: none; font-weight: 600; padding: 10px 5px; }
+        .btn-orange:hover { background-color: #e69500; color: white; }
+        .cat-card { transition: transform 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .cat-card:hover { transform: translateY(-10px); }
+        .cat-card img { height: 250px; object-fit: cover; border-top-left-radius: 15px; border-top-right-radius: 15px; }
+        .footer-card { background-color: rgba(255, 255, 255, 0.3); border-radius: 15px; padding: 20px; height: 100%; }
+        .footer-card a { color: #333; text-decoration: none; display: block; margin-bottom: 8px; font-size: 0.9rem; }
+        .footer-card a:hover { text-decoration: underline; }
+        .modal-content { border-radius: 20px; border: none; padding: 20px; }
+        .modal-header { border: none; padding-bottom: 0; }
+        .modal-title { font-weight: 800; color: #333; }
+        .form-control { background-color: #E0F7FA; border: none; border-radius: 10px; padding: 12px; }
+        .form-control:focus { background-color: #B2EBF2; box-shadow: none; }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <nav class="navbar navbar-expand-lg bg-orange shadow-sm py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-dark-custom fs-4 d-flex align-items-center gap-2" href="index.html">
+                <!-- ЛОГОТИП КАРТИНКОЙ -->
+                <img src="logo.png" alt="Логотип Кошкин дом" style="height: 45px; width: auto; object-fit: contain;">
+                Кошкин дом
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <!-- Выделяем активную страницу -->
+                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold text-decoration-underline" href="cats.html">Взять котика</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="help.html">Как помочь</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="about.html">О приюте</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="#contacts">Контакты</a></li>
+                </ul>
+                <!-- Кнопка "Хочу помочь" ведет на help.html -->
+                <a href="help.html" class="btn btn-dark rounded-pill px-4 fw-bold">Хочу помочь!</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ЗАГОЛОВОК -->
+    <div class="container text-center my-5 py-3">
+        <h1 class="fw-bold text-dark-custom display-4">Наши <span class="text-orange">подопечные</span></h1>
+        <p class="fs-5 text-muted">Выберите котика, который станет вашим верным другом</p>
+    </div>
+
+    <!-- КАТАЛОГ -->
+    <div class="container mb-5">
+        <div class="row g-4">
+            <!-- Ряд 1 -->
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?q=80&w=600" class="card-img-top" alt="Дженнифер"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Дженнифер</h5><p class="card-text text-muted small flex-grow-1">Активная и очень жизнерадостная кошечка.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Дженнифер">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1495360010541-f48722b34f7d?q=80&w=600" class="card-img-top" alt="Симон"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Симон</h5><p class="card-text text-muted small flex-grow-1">Красавец с янтарными глазами.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Симон">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1529778873920-4da4926a72c2?q=80&w=600" class="card-img-top" alt="Сладкий"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Сладкий</h5><p class="card-text text-muted small flex-grow-1">Любопытный и озорной рыжик.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Сладкий">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?q=80&w=600" class="card-img-top" alt="Красавчик"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Красавчик</h5><p class="card-text text-muted small flex-grow-1">Ищет любящих родителей.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Красавчик">Забрать домой</button></div></div></div>
+            
+            <!-- Ряд 2 -->
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600" class="card-img-top" alt="Мурка"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Мурка</h5><p class="card-text text-muted small flex-grow-1">Ласковая и нежная кошечка.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Мурка">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1472491235688-bdc81a63246e?q=80&w=600" class="card-img-top" alt="Барсик"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Барсик</h5><p class="card-text text-muted small flex-grow-1">Спокойный и мудрый кот.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Барсик">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=600" class="card-img-top" alt="Рыжик"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Рыжик</h5><p class="card-text text-muted small flex-grow-1">Солнечный кот с золотыми глазами.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Рыжик">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?q=80&w=600" class="card-img-top" alt="Пушок"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Пушок</h5><p class="card-text text-muted small flex-grow-1">Пушистый комочек счастья.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Пушок">Забрать домой</button></div></div></div>
+
+            <!-- Ряд 3 -->
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1548247416-ec66f4900b2e?q=80&w=600" class="card-img-top" alt="Тишка"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Тишка</h5><p class="card-text text-muted small flex-grow-1">Озорной и активный котенок.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Тишка">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?q=80&w=600" class="card-img-top" alt="Луна"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Луна</h5><p class="card-text text-muted small flex-grow-1">Грациозная кошечка.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Луна">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1526336024174-e58f5cdd8e13?q=80&w=600" class="card-img-top" alt="Макс"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Макс</h5><p class="card-text text-muted small flex-grow-1">Верный и преданный друг.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Макс">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1494256997604-768d1f608cac?q=80&w=600" class="card-img-top" alt="Борис"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Борис</h5><p class="card-text text-muted small flex-grow-1">Важный и спокойный пушистик.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Борис">Забрать домой</button></div></div></div>
+
+            <!-- Ряд 4 -->
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?q=80&w=600" class="card-img-top" alt="Джек"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Джек</h5><p class="card-text text-muted small flex-grow-1">Стильный серый кот, душа компании.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Джек">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1511044568932-338cba0ad803?q=80&w=600" class="card-img-top" alt="Клео"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Клео</h5><p class="card-text text-muted small flex-grow-1">Элегантная кошка.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Клео">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?q=80&w=600" class="card-img-top" alt="Тайсон"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Тайсон</h5><p class="card-text text-muted small flex-grow-1">Серьезный кот с добрым сердцем.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Тайсон">Забрать домой</button></div></div></div>
+            <div class="col-12 col-md-6 col-lg-3"><div class="card cat-card bg-peach h-100 rounded-4"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?q=80&w=600" class="card-img-top" alt="Белла"><div class="card-body text-center d-flex flex-column"><h5 class="card-title fw-bold text-dark-custom">Белла</h5><p class="card-text text-muted small flex-grow-1">Нежная и пугливая белая кошечка.</p><button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Белла">Забрать домой</button></div></div></div>
+        </div>
+    </div>
+
+    <!-- ПОДВАЛ -->
+    <footer id="contacts" class="bg-footer py-5 mt-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Свяжитесь с нами</h5><a href="tel:+77777777777">+7 (777) 777-77-77</a><a href="#">Telegram</a></div></div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <div class="footer-card">
+                        <h5 class="fw-bold text-dark-custom mb-3">Навигация</h5>
+                        <a href="index.html">Главная</a>
+                        <a href="cats.html">Взять котика</a>
+                        <a href="help.html">Как помочь</a>
+                        <a href="about.html">О приюте</a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Помощь</h5><a href="help.html">Как помочь</a></div></div>
+                <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Социальные сети</h5><a href="#">ВКонтакте</a><a href="#">Telegram</a></div></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО -->
+    <div class="modal fade" id="adoptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title w-100 text-center">Забрать котика</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="text-muted mb-4">Если вам приглянулся котик, оставьте свои контакты, мы с вами свяжемся.</p>
+                    <form id="adoptForm">
+                        <div class="mb-3"><input type="text" class="form-control" placeholder="ФИО" required></div>
+                        <div class="mb-3"><input type="tel" class="form-control" placeholder="Телефон" required></div>
+                        <div class="mb-4"><input type="text" class="form-control" id="catNameInput" placeholder="Имя питомца" readonly></div>
+                        <button type="submit" class="btn btn-orange w-100 rounded-pill py-2 fs-5 fw-bold">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var adoptModal = document.getElementById('adoptModal');
+        adoptModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var catName = button.getAttribute('data-cat-name');
+            var modalInput = adoptModal.querySelector('#catNameInput');
+            modalInput.value = catName;
+        });
+        document.getElementById('adoptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var modal = bootstrap.Modal.getInstance(adoptModal);
+            modal.hide();
+            this.reset();
+        });
+    </script>
+</body>
+</html>
