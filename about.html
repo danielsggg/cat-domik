@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кошкин дом | О приюте</title>
+    <title>Кошкин дом | Главная</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
     <style>
@@ -14,65 +14,44 @@
         .bg-footer { background-color: #FFB03A !important; }
         .text-orange { color: #FFA500 !important; }
         .text-dark-custom { color: #333333 !important; }
+        .btn-orange { background-color: #FFA500; color: white; border: none; font-weight: 600; padding: 10px 5px;}
+        .btn-orange:hover { background-color: #e69500; color: white; }
+        .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.8); }
         
-        .about-section {
-            background-color: #FFF3E0;
-            border-radius: 30px;
-            padding: 60px 40px;
-            margin-top: 40px;
-            margin-bottom: 40px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        .carousel-item::after {
+            content: ""; display: block; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%); z-index: 1;
         }
+        .carousel-caption { z-index: 2; }
         
-        .about-title {
-            font-size: 2.5rem;
-            font-weight: 800;
-            color: #333;
-            line-height: 1.3;
-            margin-bottom: 30px;
+        .carousel-control-prev, .carousel-control-next { width: 60px; opacity: 1; z-index: 5; }
+        .carousel-control-prev-icon, .carousel-control-next-icon {
+            background-color: white; border-radius: 50%; width: 45px; height: 45px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3); background-size: 50%;
         }
-        
-        .about-text {
-            font-size: 1.1rem;
-            color: #555;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
+        .carousel-control-prev-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333'%3e%3cpath d='M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z'/%3e%3c/svg%3e"); }
+        .carousel-control-next-icon { background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23333'%3e%3cpath d='M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e"); }
 
-        .about-image {
-            border-radius: 30px;
-            object-fit: cover;
-            width: 100%;
-            height: 100%;
-            min-height: 500px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-        }
-
-        .flower-badge {
-            position: absolute;
-            top: -20px;
-            right: -20px;
-            background-color: #FFA500;
-            color: white;
-            padding: 15px 25px;
-            border-radius: 50px;
-            font-weight: bold;
-            transform: rotate(10deg);
-            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.4);
-        }
-
+        .cat-card { transition: transform 0.3s ease; border: none; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
+        .cat-card:hover { transform: translateY(-10px); }
+        .cat-card img { height: 250px; object-fit: cover; border-top-left-radius: 15px; border-top-right-radius: 15px; }
         .footer-card { background-color: rgba(255, 255, 255, 0.3); border-radius: 15px; padding: 20px; height: 100%; }
         .footer-card a { color: #333; text-decoration: none; display: block; margin-bottom: 8px; font-size: 0.9rem; }
         .footer-card a:hover { text-decoration: underline; }
+        .modal-content { border-radius: 20px; border: none; padding: 20px; }
+        .modal-header { border: none; padding-bottom: 0; }
+        .modal-title { font-weight: 800; color: #333; }
+        .form-control { background-color: #E0F7FA; border: none; border-radius: 10px; padding: 12px; }
+        .form-control:focus { background-color: #B2EBF2; box-shadow: none; }
         html { scroll-behavior: smooth; }
     </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
-    
     <nav class="navbar navbar-expand-lg bg-orange shadow-sm py-3">
         <div class="container">
             <a class="navbar-brand fw-bold text-dark-custom fs-4 d-flex align-items-center gap-2" href="index.html">
+                <!-- ЛОГОТИП ИЗ ПАПКИ IMG -->
                 <img src="img/logo.png" alt="Логотип Кошкин дом" style="height: 45px; width: auto; object-fit: contain;">
                 Кошкин дом
             </a>
@@ -82,8 +61,7 @@
                 <ul class="navbar-nav mx-auto">
                     <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="cats.html">Взять котика</a></li>
                     <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="help.html">Как помочь</a></li>
-                    
-                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold text-decoration-underline" href="about.html">О приюте</a></li>
+                    <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="about.html">О приюте</a></li>
                     <li class="nav-item"><a class="nav-link text-dark-custom fw-semibold" href="#contacts">Контакты</a></li>
                 </ul>
                 <a href="help.html" class="btn btn-dark rounded-pill px-4 fw-bold">Хочу помочь!</a>
@@ -91,64 +69,175 @@
         </div>
     </nav>
 
-    
-    <main class="flex-grow-1 d-flex align-items-center">
-        <div class="container">
-            <div class="about-section position-relative">
+    <div class="container mt-4">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2"></button>
+            </div>
+            <div class="carousel-inner rounded-4 overflow-hidden shadow">
                 
-                <div class="flower-badge d-none d-lg-block">
-                    🌸 Здесь живет любовь
+                <!-- Слайд 1 -->
+                <div class="carousel-item active">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat1.jpg" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Кот">
+                    <div class="carousel-caption d-none d-md-block text-start" style="bottom: 20%; left: 12%; z-index: 10;">
+                        <h1 class="display-4 fw-bold text-white text-shadow">Приют для кошек<br>«Кошкин дом»</h1>
+                        <p class="fs-5 text-white text-shadow">Приходите знакомиться, наши хвостики с нетерпением вас ждут!</p>
+                        <a href="cats.html" class="btn btn-orange btn-lg rounded-pill px-4 mt-3">Подробнее</a>
+                    </div>
                 </div>
 
-                <div class="row align-items-center g-5">
-                    
-                    
-                    <div class="col-12 col-lg-6">
-                        <h1 class="about-title">«Кошкин дом» — приют добрых сердец</h1>
-                        
-                        <p class="about-text">
-                            Наш приют — это не просто место, где живут кошки. Это настоящий дом, где каждый хвостик получает тепло, заботу и второй шанс на счастливую жизнь. Мы верим, что у каждой пушистой души должна быть своя уютная лежанка и любящий человек.
-                        </p>
-                        
-                        <p class="about-text">
-                            Мы появились благодаря группе неравнодушных волонтеров и с тех пор живем одной большой дружной семьей. У нас на попечении находятся десятки котиков: от крошечных пушистых шариков до мудрых возрастных котов. Есть среди них и особенные малыши, которым требуется чуть больше внимания и заботы.
-                        </p>
-                        
-                        <p class="about-text mb-0">
-                            Мы не делим кошек на «породистых» и «обычных» — для нас все они самые лучшие и красивые. Мы лечим, социализируем и ищем им самых ответственных родителей. Взять котика домой, стать волонтером, помочь кормом или просто рассказать о нас друзьям — любой ваш добрый поступок делает этот мир чуточку лучше!
-                        </p>
+                <!-- Слайд 2 -->
+                <div class="carousel-item">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat2.jpg" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Кот">
+                    <div class="carousel-caption d-none d-md-block text-start" style="bottom: 20%; left: 12%; z-index: 10;">
+                        <h1 class="display-4 fw-bold text-white text-shadow">Помогите приюту</h1>
+                        <p class="fs-5 text-white text-shadow">Вы можете помочь пожертвованием, вещами или волонтёрством.</p>
+                        <a href="help.html" class="btn btn-orange btn-lg rounded-pill px-4 mt-3">Хочу помочь</a>
                     </div>
+                </div>
 
-                    
-                    <div class="col-12 col-lg-6 text-center">
-                        <img src="img/cat1.jpg" class="about-image" alt="Котик из приюта">
+                <!-- Слайд 3 -->
+                <div class="carousel-item">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat3.jpg" class="d-block w-100" style="height: 500px; object-fit: cover;" alt="Котенок">
+                    <div class="carousel-caption d-none d-md-block text-start" style="bottom: 20%; left: 12%; z-index: 10;">
+                        <h1 class="display-4 fw-bold text-white text-shadow">Подарите второй шанс</h1>
+                        <p class="fs-5 text-white text-shadow">Каждый котик мечтает найти свой дом. Станьте для кого-то героем!</p>
+                        <a href="cats.html" class="btn btn-orange btn-lg rounded-pill px-4 mt-3">Выбрать котика</a>
                     </div>
+                </div>
+                
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Предыдущий</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+    </div>
 
+    <div class="container my-5 py-4">
+        <h2 class="text-center fw-bold mb-5 text-dark-custom" style="font-size: 2.5rem;">Котики, которые <span class="text-orange">ищут дом</span></h2>
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card cat-card bg-peach h-100 rounded-4">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat4.jpg" class="card-img-top" alt="Дженнифер">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark-custom">Дженнифер</h5>
+                        <p class="card-text text-muted small flex-grow-1">Активная и очень жизнерадостная кошечка.</p>
+                        <button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Дженнифер">Забрать домой</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card cat-card bg-peach h-100 rounded-4">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat5.jpg" class="card-img-top" alt="Симон">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark-custom">Симон</h5>
+                        <p class="card-text text-muted small flex-grow-1">Красавец с янтарными глазами.</p>
+                        <button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Симон">Забрать домой</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card cat-card bg-peach h-100 rounded-4">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat6.jpg" class="card-img-top" alt="Сладкий">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark-custom">Сладкий</h5>
+                        <p class="card-text text-muted small flex-grow-1">Любопытный и озорной рыжик.</p>
+                        <button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Сладкий">Забрать домой</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-md-6 col-lg-3">
+                <div class="card cat-card bg-peach h-100 rounded-4">
+                    <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+                    <img src="img/cat7.jpg" class="card-img-top" alt="Красавчик">
+                    <div class="card-body text-center d-flex flex-column">
+                        <h5 class="card-title fw-bold text-dark-custom">Красавчик</h5>
+                        <p class="card-text text-muted small flex-grow-1">Ищет любящих родителей.</p>
+                        <button class="btn btn-orange w-100 rounded-pill mt-2" data-bs-toggle="modal" data-bs-target="#adoptModal" data-cat-name="Красавчик">Забрать домой</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </main>
+        <div class="text-center mt-5">
+            <a href="cats.html" class="btn btn-outline-dark btn-lg rounded-pill px-5 fw-semibold">Посмотреть всех питомцев</a>
+        </div>
+    </div>
 
-    
-    <footer id="contacts" class="bg-footer py-5 mt-auto">
+    <div class="container my-5 py-5">
+        <h2 class="text-center fw-bold mb-5 text-dark-custom" style="font-size: 2.5rem;">Как забрать <span class="text-orange">котика домой?</span></h2>
+        <div class="row g-4 align-items-stretch">
+            <!-- КАРТИНКА ИЗ ПАПКИ IMG -->
+            <div class="col-12 col-lg-5"><img src="img/cat8.jpg" class="img-fluid rounded-4 shadow-sm w-100 h-100" style="object-fit: cover; min-height: 400px;" alt="Радостный кот"></div>
+            <div class="col-12 col-lg-7">
+                <div class="row g-4 h-100">
+                    <div class="col-12 col-md-6"><div class="card h-100 border-0 p-4 rounded-4 shadow-sm" style="background-color: #FFF3E0;"><h5 class="fw-bold text-dark-custom mb-3">1. Выбрать котика</h5><p class="text-dark-custom mb-0">Посмотрите наш каталог и выберите питомца, который вам откликнулся. Оставьте заявку на сайте.</p></div></div>
+                    <div class="col-12 col-md-6"><div class="card h-100 border-0 p-4 rounded-4 shadow-sm" style="background-color: #FFE4B5;"><h5 class="fw-bold text-dark-custom mb-3">2. Первое знакомство</h5><p class="text-dark-custom mb-0">Мы пригласим вас в приют, чтобы вы пообщались с котиком и поняли, подходите ли вы друг другу.</p></div></div>
+                    <div class="col-12 col-md-6"><div class="card h-100 border-0 p-4 rounded-4 shadow-sm" style="background-color: #FFD280;"><h5 class="fw-bold text-dark-custom mb-3">3. Интервью</h5><p class="text-dark-custom mb-0">Короткая беседа с нашим куратором. Мы должны убедиться, что вы готовы к ответственности.</p></div></div>
+                    <div class="col-12 col-md-6"><div class="card h-100 border-0 p-4 rounded-4 shadow-sm" style="background-color: #FFC04C;"><h5 class="fw-bold text-dark-custom mb-3">4. Котик едет домой</h5><p class="text-dark-custom mb-0">Мы подписываем договор, дарим памятку по уходу, и вы забираете нового друга домой!</p></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contacts" class="bg-footer py-5 mt-5">
         <div class="container">
             <div class="row g-4">
                 <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Свяжитесь с нами</h5><a href="tel:+77777777777">+7 (777) 777-77-77</a><a href="#">Telegram</a></div></div>
-                <div class="col-12 col-md-6 col-lg-3">
-                    <div class="footer-card">
-                        <h5 class="fw-bold text-dark-custom mb-3">Навигация</h5>
-                        <a href="index.html">Главная</a>
-                        <a href="cats.html">Взять котика</a>
-                        <a href="help.html">Как помочь</a>
-                        <a href="about.html">О приюте</a>
-                    </div>
-                </div>
+                <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Навигация</h5><a href="index.html">Главная</a><a href="cats.html">Взять котика</a><a href="help.html">Как помочь</a><a href="about.html">О приюте</a></div></div>
                 <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Помощь</h5><a href="help.html">Как помочь</a></div></div>
                 <div class="col-12 col-md-6 col-lg-3"><div class="footer-card"><h5 class="fw-bold text-dark-custom mb-3">Социальные сети</h5><a href="#">ВКонтакте</a><a href="#">Telegram</a></div></div>
             </div>
         </div>
     </footer>
 
+    <div class="modal fade" id="adoptModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 class="modal-title w-100 text-center">Забрать котика</h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <p class="text-muted mb-4">Если вам приглянулся котик, оставьте свои контакты, мы с вами свяжемся.</p>
+                    <form id="adoptForm">
+                        <div class="mb-3"><input type="text" class="form-control" placeholder="ФИО" required></div>
+                        <div class="mb-3"><input type="tel" class="form-control" placeholder="Телефон" required></div>
+                        <div class="mb-4"><input type="text" class="form-control" id="catNameInput" placeholder="Имя питомца" readonly></div>
+                        <button type="submit" class="btn btn-orange w-100 rounded-pill py-2 fs-5 fw-bold">Отправить заявку</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        var adoptModal = document.getElementById('adoptModal');
+        adoptModal.addEventListener('show.bs.modal', function (event) {
+            var button = event.relatedTarget;
+            var catName = button.getAttribute('data-cat-name');
+            var modalInput = adoptModal.querySelector('#catNameInput');
+            modalInput.value = catName;
+        });
+        document.getElementById('adoptForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            var modal = bootstrap.Modal.getInstance(adoptModal);
+            modal.hide();
+            this.reset();
+        });
+    </script>
 </body>
 </html>
